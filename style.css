@@ -1,0 +1,323 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1a1b26;
+    --surface: #24283b;
+    --surface-alt: #1f2335;
+    --accent: #7aa2f7;
+    --accent-hover: #89b4fa;
+    --accent-muted: #565f89;
+    --text: #c0caf5;
+    --text-dim: #9aa5ce;
+    --head-bg: #e0af68;
+    --head-border: #f7768e;
+    --success: #9ece6a;
+    --danger: #f7768e;
+    --radius: 10px;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(145deg, var(--bg) 0%, #16161e 100%);
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 16px;
+    color: var(--text);
+}
+
+.container {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--surface);
+    padding: 28px 32px;
+    border-radius: 16px;
+    border: 1px solid var(--accent-muted);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+h1 {
+    text-align: center;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin: 0 0 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin: 0 0 20px;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 4px;
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+    border: 1px solid var(--accent-muted);
+}
+
+.tab {
+    flex: 1;
+    background: transparent;
+    color: var(--text-dim);
+    font-weight: 500;
+}
+
+.tab:hover {
+    color: var(--text);
+    background: rgba(122, 162, 247, 0.06);
+}
+
+.tab.active {
+    background: var(--accent);
+    color: #1a1b26;
+}
+
+.tab.active:hover {
+    background: var(--accent-hover);
+    color: #1a1b26;
+}
+
+.tab-panel {
+    margin-bottom: 8px;
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+.panel-hint {
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+
+.panel-hint code {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.88em;
+    color: var(--accent);
+}
+
+.preset-info {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--accent);
+}
+
+.preset-info strong {
+    color: var(--accent);
+    font-size: 1.05rem;
+}
+
+.preset-info p {
+    margin: 8px 0 0;
+    color: var(--text-dim);
+    line-height: 1.45;
+}
+
+.preset-meta {
+    margin-top: 10px !important;
+    font-size: 0.9rem;
+}
+
+.preset-meta code {
+    color: var(--success);
+    font-family: "Cascadia Code", Consolas, monospace;
+}
+
+.format-help {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+    margin: 4px 0 0;
+    padding: 12px;
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+}
+
+.format-help code {
+    color: var(--accent);
+    font-family: "Cascadia Code", Consolas, monospace;
+}
+
+.buttons.examples button.selected {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(122, 162, 247, 0.15);
+}
+
+h3 {
+    margin: 22px 0 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+}
+
+textarea,
+input {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 14px;
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--accent-muted);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+}
+
+textarea:focus,
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(122, 162, 247, 0.25);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+}
+
+.buttons.examples button {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--accent-muted);
+    font-size: 13px;
+    padding: 8px 14px;
+}
+
+.buttons.examples button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(122, 162, 247, 0.08);
+}
+
+.buttons.controls button {
+    min-width: 120px;
+}
+
+button {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--accent);
+    color: #1a1b26;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+#btn-pause {
+    background: var(--accent-muted);
+    color: var(--text);
+}
+
+#btn-pause:hover {
+    background: #6b7394;
+}
+
+.tape {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    margin: 22px 0;
+    padding: 16px;
+    background: var(--surface-alt);
+    border: 1px dashed var(--accent-muted);
+    border-radius: var(--radius);
+    min-height: 72px;
+    scroll-behavior: smooth;
+}
+
+.cell {
+    padding: 8px 12px;
+    border: 1px solid var(--accent-muted);
+    background: var(--surface);
+    font-size: 22px;
+    font-family: "Cascadia Code", monospace;
+    min-width: 40px;
+    text-align: center;
+    border-radius: 8px;
+    color: var(--text);
+    flex-shrink: 0;
+}
+
+.cell.head {
+    background: var(--head-bg);
+    color: #1a1b26;
+    border-color: var(--head-border);
+    box-shadow: 0 0 0 2px var(--head-border), 0 4px 12px rgba(247, 118, 142, 0.35);
+    font-weight: 700;
+    transform: translateY(-2px);
+}
+
+.info {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    font-size: 16px;
+    margin: 18px 0;
+    color: var(--text-dim);
+}
+
+.info strong {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.log {
+    min-height: 36px;
+    color: var(--danger);
+    font-size: 15px;
+    text-align: center;
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: var(--radius);
+    background: rgba(247, 118, 142, 0.08);
+}
+
+.tape::-webkit-scrollbar {
+    height: 8px;
+}
+
+.tape::-webkit-scrollbar-track {
+    background: var(--surface);
+    border-radius: 4px;
+}
+
+.tape::-webkit-scrollbar-thumb {
+    background: var(--accent-muted);
+    border-radius: 4px;
+}
+
+.tape::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}

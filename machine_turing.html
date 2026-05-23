@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор машины Тьюринга</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Симулятор машины Тьюринга</h1>
+    <p class="subtitle">Таблица переходов и пошаговая визуализация ленты</p>
+
+    <nav class="tabs" role="tablist" aria-label="Режим работы">
+        <button type="button" class="tab active" data-tab="presets" role="tab" aria-selected="true" aria-controls="panel-presets" id="tab-presets">
+            Готовые примеры
+        </button>
+        <button type="button" class="tab" data-tab="custom" role="tab" aria-selected="false" aria-controls="panel-custom" id="tab-custom">
+            Своя программа
+        </button>
+    </nav>
+
+    <section id="panel-presets" class="tab-panel active" role="tabpanel" aria-labelledby="tab-presets">
+        <p class="panel-hint">Выберите готовый алгоритм — программа и лента подставятся автоматически.</p>
+        <div class="buttons examples">
+            <button type="button" data-preset="1">+1 к унарному</button>
+            <button type="button" data-preset="2">Очистить ленту</button>
+            <button type="button" data-preset="3">Инверсия 0↔1</button>
+            <button type="button" data-preset="4">Степень двойки</button>
+        </div>
+        <div id="preset-info" class="preset-info"></div>
+    </section>
+
+    <section id="panel-custom" class="tab-panel" role="tabpanel" aria-labelledby="tab-custom" hidden>
+        <p class="panel-hint">Напишите таблицу переходов и задайте начальную ленту. Строки с <code>;</code> или <code>//</code> — комментарии.</p>
+
+        <h3>Таблица переходов</h3>
+        <textarea id="program" rows="12" placeholder="состояние символ_чтения символ_записи направление следующее_состояние&#10;&#10;Пример (+1 к унарному):&#10;0 1 1 r 0&#10;0 _ 1 * halt"></textarea>
+
+        <h3>Начальная лента</h3>
+        <input id="input" placeholder="Символ * — позиция головки, например: 11*1" value="111">
+
+        <p class="format-help">
+            <strong>Формат строки:</strong> 5 полей через пробел.
+            Направление: <code>l</code> влево, <code>r</code> вправо, <code>*</code> без движения.
+            Пустая ячейка: <code>_</code>. Остановка: состояние <code>halt</code> (например <code>halt</code>, <code>halt-accept</code>).
+        </p>
+    </section>
+
+    <div class="buttons controls">
+        <button type="button" id="btn-init">Загрузить</button>
+        <button type="button" id="btn-step">Шаг</button>
+        <button type="button" id="btn-run">Старт</button>
+        <button type="button" id="btn-pause">Стоп</button>
+    </div>
+
+    <div id="tape" class="tape" aria-label="Лента машины Тьюринга"></div>
+
+    <div class="info">
+        <span>Состояние: <strong id="currentState">—</strong></span>
+        <span>Шаги: <strong id="steps">0</strong></span>
+    </div>
+
+    <div id="log" class="log" role="status"></div>
+</div>
+
+<script src="logic.js"></script>
+
+</body>
+</html>
